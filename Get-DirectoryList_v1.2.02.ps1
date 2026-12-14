@@ -19,26 +19,26 @@
     Files produced (both are written to '-CsvDir' and are never overwritten):
 
         CSV listing:
-            "<RunDate>_<ComputerName>_<VolumeSerialNumber>_results.csv"
+            '<RunDate>_<ComputerName>_<VolumeSerialNumber>_results.csv'
 
         Run manifest:
-            "<RunDate>_<ComputerName>_<VolumeSerialNumber>_manifest.txt"
+            '<RunDate>_<ComputerName>_<VolumeSerialNumber>_manifest.txt'
 
             Host, user, time and UTC offset, parameters, script SHA-256,
             volume details, row and directory counts, the SHA-256 of the
             CSV, plus any read errors and deliberately skipped directories.
 
-        <RunDate> is the UTC start time formatted "yyyy.MM.dd_HH.mm.ss".
+        <RunDate> is the UTC start time formatted 'yyyy.MM.dd_HH.mm.ss'.
 
-        If the volume serial number cannot be read, "NOSERIAL" is used in its
+        If the volume serial number cannot be read, 'NOSERIAL' is used in its
         place and a warning is displayed.
 
     Examiner notice
 
         Before anything is read or written, the script shows a notice about
         cloud-synchronized folders (OneDrive, Dropbox, Google Drive, Proton
-        Drive and similar) and about preserving the integrity of the machine
-        being examined, then waits for the examiner to type Y.  Any other
+        Drive, and similar) and about preserving the integrity of the machine
+        being examined, then waits for the examiner to type 'Y'.  Any other
         answer cancels the run and nothing is written.  In a non-interactive
         session, or with '-AcceptNotice', the notice is displayed and the script
         carries on.  The start time and the elapsed time are counted from the
@@ -68,7 +68,7 @@
 
         '-Exclude' limits what is walked.
 
-            A matching directory is pruned: it is never entered, nothing
+            A matching directory is pruned : it is never entered, nothing
             beneath it is read or recorded, and it is listed only in the
             SKIPPED DIRECTORIES section of the manifest.  Exclude is tested
             against subdirectories only, never against '-Folder' itself.
@@ -80,12 +80,12 @@
         and is compared to both, so a plain name matches a directory with
         that name at any depth.
 
-        A trailing "\" or "/" on a pattern is ignored.
+        A trailing '\' or '/' on a pattern is ignored.
 
-            "Windows"              Every directory named Windows
-            "Program Files*"       Program Files and Program Files (x86)
-            "C:\Users\Bob\Temp"    That one directory only
-            "*\Cache"              Any directory whose path ends in "\Cache"
+            'Windows'              Every directory named Windows
+            'Program Files*'       Program Files and Program Files (x86)
+            'C:\Users\Bob\Temp'    That one directory only
+            '*\Cache'              Any directory whose path ends in '\Cache'
 
     Reparse points
 
@@ -99,15 +99,15 @@
 
         Only junctions and symbolic links count as links.  Other kinds of
         reparse point, such as the folders of a cloud-storage client (Proton
-        Drive, OneDrive and similar), have no target and are not links: they are
+        Drive, OneDrive, and similar), have no target and are not links : they are
         walked like ordinary directories, with or without '-FollowReparsePoints'.
-        Their Attributes column shows "ReparsePoint".  Listing names does not
+        Their Attributes column shows 'ReparsePoint'.  Listing names does not
         download file content, but browsing a partly synced folder can make the
         sync client fetch that folder's listing.
 
         With '-FollowReparsePoints', directory reparse points are entered and the
         files and directories inside them are recorded.  They appear under the
-        path of the link (for example "C:\Users\All Users\..."), not under the
+        path of the link (for example 'C:\Users\All Users\...'), not under the
         path of the real target, so the same file can be listed twice: once under
         the real path and once under the link.  Totals count both.
 
@@ -121,12 +121,12 @@
         Followed links are listed in the FOLLOWED REPARSE POINTS section of the
         manifest.  Links that were not followed, with the reason, stay in the
         SKIPPED DIRECTORIES section.  Some legacy junctions (for example
-        "Application Data" inside a user profile) deny access by design; those
+        'Application Data' inside a user profile) deny access by design; those
         appear in the ERRORS section and the run continues.
 
 .PARAMETER Folder
     Root folder to examine.  It must exist; otherwise the script exits with
-    code "1".
+    code '1'.
 
     A relative path is resolved against the current PowerShell location.
     Wildcard characters in the path are not expanded.  A trailing path separator
@@ -139,7 +139,7 @@
     must already exist; the script does not create it.  A relative path is
     resolved against the current PowerShell location.  It should be on separate
     (external) media, NOT the machine being examined.  The script exits with
-    code "1" if the CSV would be created inside '-Folder', and warns if the
+    code '1' if the CSV would be created inside '-Folder', and warns if the
     output is on the same volume as '-Folder'.
 
 .PARAMETER Include
@@ -164,7 +164,7 @@
 .PARAMETER AcceptNotice
     Shows the examiner notice (see DESCRIPTION) but does not stop to ask the
     examiner to confirm it.  Intended for unattended runs.  Without this switch
-    the script waits until the examiner types "Y".  The manifest records which of
+    the script waits until the examiner types 'Y'.  The manifest records which of
     the two happened.
 
 .INPUTS
@@ -182,10 +182,10 @@
     Lists the whole C: drive and saves the CSV and manifest to E:\cases.
 
 .EXAMPLE
-    .\Get-DirectoryList.ps1 -Folder C:\ -CsvDir E:\cases -Exclude Windows,"Program Files*"
+    .\Get-DirectoryList.ps1 -Folder C:\ -CsvDir E:\cases -Exclude Windows,'Program Files*'
 
-    Lists "C:" but excludes every directory named Windows, and every directory
-    whose name starts with "Program Files", at any depth.
+    Lists 'C:' but excludes every directory named Windows, and every directory
+    whose name starts with 'Program Files', at any depth.
 
     The excluded directories are recorded in the manifest.
 
@@ -193,13 +193,13 @@
     .\Get-DirectoryList.ps1 -Folder C:\Users -CsvDir E:\cases -Include Documents,Desktop
 
     Records only directories named Documents or Desktop (at any depth below
-    C:\Users) together with everything beneath them.  All other directories
+    'C:\Users') together with everything beneath them.  All other directories
     are walked but not recorded.
 
 .EXAMPLE
-    .\Get-DirectoryList.ps1 -Folder C:\Users\Bob -CsvDir E:\cases -Include Documents -Exclude "*\node_modules"
+    .\Get-DirectoryList.ps1 -Folder C:\Users\Bob -CsvDir E:\cases -Include Documents -Exclude '*\node_modules'
 
-    Records Bob's Documents directories, but excludes any node_modules
+    Records Bob's Documents directories, but excludes any 'node_modules'
     directory beneath them (Exclude wins over Include).
 
 .EXAMPLE
@@ -211,7 +211,7 @@
 .EXAMPLE
     .\Get-DirectoryList.ps1 -Dir C:\ -Csv .
 
-    Uses the parameter aliases.  "." is the current directory, so run this
+    Uses the parameter aliases.  '.' is the current directory, so run this
     from a location on external media.  If the current directory is inside
     '-Dir', the script exits with an error instead of writing into the examined
     tree.
@@ -233,7 +233,7 @@
 
     Exit codes
 
-        "1" if '-Folder' does not exist, '-CsvDir' does not exist, or the CSV
+        '1' if '-Folder' does not exist, '-CsvDir' does not exist, or the CSV
         would be created inside '-Folder'.  Otherwise the script ends normally,
         even if some items could not be read (see the ERRORS section of the
         manifest).
@@ -250,20 +250,20 @@
         DirectoryName       Containing directory of a file; parent directory
                             of a directory row (empty for a drive root)
         Name                File or directory name
-        Type                "File" or "Directory"
+        Type                'File' or 'Directory'
         Extension           For files only
         SizeInBytes         Logical size in bytes (files only)
         SizeInKB            SizeInBytes / 1024, two decimals (files only)
-        Mode                PowerShell mode string, for example "d-----"
-        Attributes          .NET FileAttributes, for example "Hidden",
-                            "Archive"
+        Mode                PowerShell mode string, for example 'd-----'
+        Attributes          .NET FileAttributes, for example 'Hidden',
+                            'Archive'
         CreationTimeUTC
         LastAccessTimeUTC
         LastWriteTimeUTC
         ReparseTarget       Target of a symbolic link or junction, otherwise
                             empty
 
-        Rows are written depth-first: a directory's own row, then its files
+        Rows are written depth-first : a directory's own row, then its files
         sorted by name, then its subdirectories in alphabetical order.
 
     Manifest sections (UTF-8 with BOM)
@@ -281,35 +281,33 @@
 .LINK
     https://github.com/LongRangeBehaviorModificationSpecialist/DirectoryLister
 #>
+
 [CmdletBinding()]
 [OutputType([void])]
-param
-(
+param(
     [Parameter(Mandatory = $true)]
     [ValidateNotNullOrEmpty()]
-    [Alias("Dir")]
+    [Alias('Dir')]
     [string]$Folder,
 
     [Parameter(Mandatory = $true)]
     [ValidateNotNullOrEmpty()]
-    [Alias("Csv")]
+    [Alias('Csv')]
     [string]$CsvDir,
 
     [string[]]$Include,
 
     [string[]]$Exclude,
 
-    [Alias("Follow")]
+    [Alias('Follow')]
     [switch]$FollowReparsePoints,
 
     [switch]$AcceptNotice
 )
 
 
-function Show-Message
-{
-    param
-    (
+function Show-Message {
+    param(
         [Parameter(Position = 0)]
         [string[]]$Text,
 
@@ -321,13 +319,11 @@ function Show-Message
         [int]$Indent
     )
 
-    if ($LinesAbove -gt 0)
-    {
+    if ($LinesAbove -gt 0) {
         Write-Host ("`n" * $LinesAbove) -NoNewline
     }
 
-    if (-not $NoTime)
-    {
+    if (-not $NoTime) {
         $Timestamp = (Get-Date).ToUniversalTime().ToString(
             "yyyy.MM.ddTHH.mm.ss.fffZ"
         )
@@ -335,25 +331,21 @@ function Show-Message
     }
 
     # Apply dynamic indentation if the parameter was provided
-    if ($PSBoundParameters.ContainsKey("Indent") -and $Indent -gt 0)
-    {
+    if ($PSBoundParameters.ContainsKey("Indent") -and $Indent -gt 0) {
         Write-Host (" " * $Indent) -NoNewline
     }
 
-    for ($i = 0; $i -lt $Text.Count; $i++)
-    {
+    for ($i = 0; $i -lt $Text.Count; $i++) {
         $hostArgs = @{
             Object = $Text[$i]
             NoNewline = $true
         }
 
-        if ($i -lt $Color.Count)
-        {
+        if ($i -lt $Color.Count) {
             $hostArgs.ForegroundColor = $Color[$i]
         }
 
-        if ($null -ne $BackgroundColor)
-        {
+        if ($null -ne $BackgroundColor) {
             $hostArgs.BackgroundColor = $BackgroundColor
         }
         Write-Host @hostArgs
@@ -361,13 +353,13 @@ function Show-Message
     Write-Host
 }
 
+
 <#
 Temporarily disable PowerShell history logging for this process.
 Minimize local artifact footprint by disabling PSReadLine history logging
 for this session
 #>
-if (Get-Module PSReadLine)
-{
+if (Get-Module PSReadLine) {
     Set-PSReadLineOption `
         -HistorySaveStyle SaveNothing `
         -ErrorAction SilentlyContinue
@@ -377,7 +369,7 @@ if (Get-Module PSReadLine)
         -LinesAbove 1
 }
 
-$ScriptVersion         = "1.2.02"
+$ScriptVersion         = '1.2.02'
 $HostName              = [System.Environment]::MachineName
 $Sep                   = [System.IO.Path]::DirectorySeparatorChar
 $Inv                   = [System.Globalization.CultureInfo]::InvariantCulture
@@ -386,15 +378,12 @@ $ErrorActionPreference = [System.Management.Automation.ActionPreference]::Contin
 [int]$ShortIndent = 4
 
 
-function Resolve-FullPath
-{
+function Resolve-FullPath {
     <#
-    Resolves a path against the PowerShell location (not the .NET
-    process directory) without touching the disk and without
-    expanding wildcards.
+    Resolves a path against the PowerShell location (not the .NET process
+    directory) without touching the disk and without expanding wildcards.
     #>
-    param
-    (
+    param(
         [string]$Path
     )
 
@@ -404,10 +393,8 @@ function Resolve-FullPath
 }
 
 
-function New-DirPatterns
-{
-    param
-    (
+function New-DirPatterns {
+    param(
         [string[]]$Names
     )
 
@@ -416,10 +403,8 @@ function New-DirPatterns
 
     $List = [System.Collections.Generic.List[System.Management.Automation.WildcardPattern]]::New()
 
-    foreach ($Name in $Names)
-    {
-        if ([string]::IsNullOrWhiteSpace($Name))
-        {
+    foreach ($Name in $Names) {
+        if ([string]::IsNullOrWhiteSpace($Name)) {
             continue
         }
 
@@ -433,18 +418,14 @@ function New-DirPatterns
 }
 
 
-function Test-DirMatch
-{
-    param
-    (
+function Test-DirMatch {
+    param(
         [System.IO.DirectoryInfo]$Dir,
         $Patterns
     )
 
-    foreach ($Pattern in $Patterns)
-    {
-        if ($Pattern.IsMatch($Dir.Name) -or $Pattern.IsMatch($Dir.FullName))
-        {
+    foreach ($Pattern in $Patterns) {
+        if ($Pattern.IsMatch($Dir.Name) -or $Pattern.IsMatch($Dir.FullName)) {
             return $true
         }
     }
@@ -452,8 +433,7 @@ function Test-DirMatch
 }
 
 
-function Get-FormattedFileSize
-{
+function Get-FormattedFileSize {
     <#
     .SYNOPSIS
         Returns a size in bytes as readable text, showing the rounded size
@@ -474,7 +454,7 @@ function Get-FormattedFileSize
         The invariant culture is always used so the text is the same on every
         computer.
 
-        Example result: 1.50 MB (1,572,864 bytes)
+        Example result : 1.50 MB (1,572,864 bytes)
 
         A value that would round up to 1,024.00 of a unit (for example
         1,048,575 bytes) is shown in the next larger unit instead.
@@ -493,9 +473,9 @@ function Get-FormattedFileSize
         to avoid a second file lookup.
 
     .EXAMPLE
-        Get-FormattedFileSize -FilePath "C:\Evidence\memory.raw"
+        Get-FormattedFileSize -FilePath 'C:\Evidence\memory.raw'
 
-        Returns a string such as "8.00 GB (8,589,934,592 bytes)".
+        Returns a string such as '8.00 GB (8,589,934,592 bytes)'.
 
     .EXAMPLE
         Get-FormattedFileSize -Bytes $File.Length
@@ -505,7 +485,7 @@ function Get-FormattedFileSize
     .EXAMPLE
         Get-FormattedFileSize -Bytes 512
 
-        Returns "512 bytes".
+        Returns '512 bytes'.
 
     .INPUTS
         None.  This function does not accept pipeline input.
@@ -516,10 +496,10 @@ function Get-FormattedFileSize
     .NOTES
         Units are 1024-based (KB = 1,024 bytes), matching Windows File Explorer.
     #>
+
     [CmdletBinding(DefaultParameterSetName = "ByPath")]
     [OutputType([string])]
-    param
-    (
+    param(
         [Parameter(Mandatory, Position = 0, ParameterSetName = "ByPath")]
         [ValidateNotNullOrEmpty()]
         [string]$FilePath,
@@ -529,10 +509,8 @@ function Get-FormattedFileSize
         [long]$Bytes
     )
 
-    if ($PSCmdlet.ParameterSetName -eq "ByPath")
-    {
-        if (-not (Test-Path -LiteralPath $FilePath -PathType Leaf))
-        {
+    if ($PSCmdlet.ParameterSetName -eq "ByPath") {
+        if (-not (Test-Path -LiteralPath $FilePath -PathType Leaf)) {
             throw "File not found => $FilePath."
         }
         $Bytes = (Get-Item -LiteralPath $FilePath).Length
@@ -540,8 +518,7 @@ function Get-FormattedFileSize
 
     $Inv = [System.Globalization.CultureInfo]::InvariantCulture
 
-    if ($Bytes -lt 1KB)
-    {
+    if ($Bytes -lt 1KB) {
         return [string]::Format($Inv, "{0:N0} bytes", $Bytes)
     }
 
@@ -550,8 +527,7 @@ function Get-FormattedFileSize
     $Units = "KB", "MB", "GB", "TB"
     $Size  = [double]$Bytes
     $Index = -1
-    do
-    {
+    do {
         $Size /= 1024
         $Index++
     } while ([math]::Round($Size, 2) -ge 1024 -and $Index -lt ($Units.Count - 1))
@@ -566,53 +542,44 @@ function Get-FormattedFileSize
 }
 
 
-function Get-ReparseTarget
-{
+function Get-ReparseTarget {
     # Returns the link target for symlinks/junctions, or "" for anything else.
-    param
-    (
+    param(
         [System.IO.FileSystemInfo]$Item
     )
 
-    if (-not $Item.Attributes.HasFlag([System.IO.FileAttributes]::ReparsePoint))
-    {
+    if (-not $Item.Attributes.HasFlag([System.IO.FileAttributes]::ReparsePoint)) {
         return ""
     }
 
-    try
-    {
+    try {
         return (@($Item.Target) -join "; ")
     }
-    catch
-    {
+    catch {
         return ""
     }
 }
 
-function Test-DirIsLink
-{
+
+function Test-DirIsLink {
     <#
     True for junctions and symbolic links.  Other reparse points (cloud
     placeholders, deduplication and so on) have no link target and are
     ordinary directories as far as listing goes.
     #>
-    param
-    (
+    param(
         [System.IO.FileSystemInfo]$Item,
         [string]$Target
     )
 
-    if ($Target)
-    {
+    if ($Target) {
         return $true
     }
 
-    try
-    {
+    try {
         $LinkType = [string]$Item.LinkType
     }
-    catch
-    {
+    catch {
         $LinkType = ""
     }
 
@@ -620,30 +587,25 @@ function Test-DirIsLink
 }
 
 
-function Resolve-LinkTargetPath
-{
+function Resolve-LinkTargetPath {
     <#
     Returns the full path of an existing directory that a reparse point
     points to, without trailing separator, or "$null" if it cannot be
     resolved.  Relative targets are resolved against the link's parent.
     #>
-    param
-    (
+    param(
         [string]$LinkPath,
         [string]$Target
     )
 
-    if ([string]::IsNullOrWhiteSpace($Target))
-    {
+    if ([string]::IsNullOrWhiteSpace($Target)) {
         return $null
     }
 
-    try
-    {
+    try {
         $First = ($Target -split "; ")[0]
 
-        if (-not [System.IO.Path]::IsPathRooted($First))
-        {
+        if (-not [System.IO.Path]::IsPathRooted($First)) {
             $First = [System.IO.Path]::Combine(
                 [System.IO.Path]::GetDirectoryName($LinkPath),
                 $First
@@ -651,13 +613,11 @@ function Resolve-LinkTargetPath
         }
         $Full = [System.IO.Path]::GetFullPath($First)
 
-        if ([System.IO.Directory]::Exists($Full))
-        {
+        if ([System.IO.Directory]::Exists($Full)) {
             return $Full.TrimEnd($Sep)
         }
     }
-    catch
-    {
+    catch {
         # Fall through: treated as unresolved
     }
 
@@ -665,11 +625,9 @@ function Resolve-LinkTargetPath
 }
 
 
-function Write-DirNotFoundMessage
-{
-    param
-    (
-        [ValidateSet("TARGET","OUTPUT")]
+function Write-DirNotFoundMessage {
+    param(
+        [ValidateSet('TARGET','OUTPUT')]
         [string]$DirType,
         [string]$Folder
     )
@@ -692,8 +650,7 @@ function Write-DirNotFoundMessage
 }
 
 
-function Format-Duration
-{
+function Format-Duration {
     <#
     .SYNOPSIS
         Converts a TimeSpan into short, readable text for console and log
@@ -703,9 +660,9 @@ function Format-Duration
         Output depends on the length of the span (invariant culture is always
         used):
 
-            under 1 minute   "12.34 seconds"
-            under 1 hour     "5 min 07 sec"
-            1 hour or more   "2 hr 05 min 09 sec"
+            under 1 minute : '12.34 seconds'
+            under 1 hour   : '5 min 07 sec'
+            1 hour or more : '2 hr 05 min 09 sec'
 
     .PARAMETER Span
         The elapsed time to format, for example the Elapsed value of a
@@ -714,7 +671,7 @@ function Format-Duration
     .EXAMPLE
         Format-Duration -Span (New-TimeSpan -Seconds 75)
 
-        Returns "1 min 15 sec".
+        Returns '1 min 15 sec'.
 
     .INPUTS
         None.
@@ -722,16 +679,15 @@ function Format-Duration
     .OUTPUTS
         System.String.
     #>
+
     [CmdletBinding()]
     [OutputType([System.String])]
-    param
-    (
+    param(
         [Parameter(Mandatory)]
         [TimeSpan]$Span
     )
 
-    if ($Span.TotalSeconds -lt 60)
-    {
+    if ($Span.TotalSeconds -lt 60) {
         return [string]::Format(
             $Inv,
             "{0:N6} seconds",
@@ -739,8 +695,7 @@ function Format-Duration
         )
     }
 
-    if ($Span.TotalHours -lt 1)
-    {
+    if ($Span.TotalHours -lt 1) {
         return [string]::Format(
             $Inv,
             "{0} min {1:00} sec",
@@ -759,10 +714,8 @@ function Format-Duration
 }
 
 
-function Get-FileSha256
-{
-    param
-    (
+function Get-FileSha256 {
+    param(
         [string]$Path
     )
 
@@ -772,49 +725,41 @@ function Get-FileSha256
         [System.IO.FileAccess]::Read,
         [System.IO.FileShare]::ReadWrite
     )
-    try
-    {
+    try {
         $Sha = [System.Security.Cryptography.SHA256]::Create()
-        try
-        {
+        try {
             [System.BitConverter]::ToString($Sha.ComputeHash($Fs)).Replace("-", "")
         }
-        finally
-        {
+        finally {
             $Sha.Dispose()
         }
     }
-    finally
-    {
+    finally {
         $Fs.Dispose()
     }
 }
 
 
-function Write-Row
-{
+function Write-Row {
     <#
     Positional parameters (faster than named ones on very large trees):
-    Type ("File"|"Directory"), containing-directory path, the item,
-    reparse target ("" if none)
+    Type ('File'|'Directory'), containing-directory path, the item,
+    reparse target ('' if none)
     #>
-    param
-    (
+    param(
         [string]$Type,
         [string]$DirName,
         [System.IO.FileSystemInfo]$Item,
         [string]$Target
     )
 
-    if ($Type -eq "File")
-    {
+    if ($Type -eq "File") {
         $Len   = $Item.Length
         $Ext   = $Item.Extension
         $Bytes = $Len.ToString($Inv)
         $Kb    = ([math]::Round($Len / 1KB, 2)).ToString($Inv)
     }
-    else
-    {
+    else {
         $Ext   = ""
         $Bytes = ""
         $Kb    = ""
@@ -859,23 +804,18 @@ $ProgressTimer      = [System.Diagnostics.Stopwatch]::StartNew()
 $ProgressActive     = $false
 
 
-function Get-ProgressWidth
-{
-    try
-    {
+function Get-ProgressWidth {
+    try {
         [math]::Max(20, [Console]::WindowWidth - 1)
     }
-    catch
-    {
+    catch {
         119
     }
 }
 
 
-function Write-ScanProgress
-{
-    param
-    (
+function Write-ScanProgress {
+    param(
         [string]$CurrentDir
     )
 
@@ -883,7 +823,7 @@ function Write-ScanProgress
 
     $Span = $Stopwatch.Elapsed
 
-    # Use escaped comma "000\,000" to display a literal comma with
+    # Use escaped comma '000\,000' to display a literal comma with
     # leading zero padding
     $FormattedDirs  = $DirCount.ToString("000\,000", $Inv)
     $FormattedFiles = $FileCount.ToString("000\,000", $Inv)
@@ -904,8 +844,7 @@ function Write-ScanProgress
     # Subtract 4 for the requested screen indent
     $MaxLineLength = [math]::Max(20, $MaxTotalWidth - 4)
 
-    if ($ProgressRedirected)
-    {
+    if ($ProgressRedirected) {
         Show-Message `
             -Text "$Prefix$CurrentDir" `
             -Color Gray `
@@ -916,21 +855,18 @@ function Write-ScanProgress
 
     $RemainingForDir = $MaxLineLength - $Prefix.Length
 
-    # If space is too tight, guarantee a minimum window for the path instead 
-    # of hiding it
-    if ($RemainingForDir -lt 15)
-    {
+    # If space is too tight, guarantee a minimum window for the path
+    # insted of hiding it
+    if ($RemainingForDir -lt 15) {
         $RemainingForDir = 15
     }
 
     # Truncate $CurrentDir in the middle if it exceeds the remaining budget
-    if ($CurrentDir.Length -gt $RemainingForDir)
-    {
+    if ($CurrentDir.Length -gt $RemainingForDir) {
         $HeadLength = 3
         $TailLength = [math]::Max(10, $RemainingForDir - 6)  # 3 chars for '...' + head + tail budget
 
-        if ($CurrentDir.Length -gt ($HeadLength + $TailLength))
-        {
+        if ($CurrentDir.Length -gt ($HeadLength + $TailLength)) {
             $Head       = $CurrentDir.Substring(0, $HeadLength)
             $Tail       = $CurrentDir.Substring($CurrentDir.Length - $TailLength)
             $CurrentDir = "$Head...$Tail"
@@ -940,8 +876,7 @@ function Write-ScanProgress
     $Line = $Prefix + $CurrentDir
 
     # Ensures it fits within the max boundary and pads out old artifacts
-    if ($Line.Length -gt $MaxLineLength)
-    {
+    if ($Line.Length -gt $MaxLineLength) {
         $Line = $Line.Substring(0, $MaxLineLength)
     }
 
@@ -954,11 +889,9 @@ function Write-ScanProgress
 }
 
 
-function Clear-ScanProgress
-{
+function Clear-ScanProgress {
     # Blanks the status line and leaves the cursor at the start of it.
-    if ($ProgressActive)
-    {
+    if ($ProgressActive) {
         Show-Message `
             -Text ("`r" + (" " * (Get-ProgressWidth)) + "`r") `
             -Color Gray `
@@ -968,11 +901,9 @@ function Clear-ScanProgress
 }
 
 
-function Write-ScanWarning
-{
+function Write-ScanWarning {
     # Clears the status line first so the warning is not glued to it.
-    param
-    (
+    param(
         [string]$Message
     )
 
@@ -991,8 +922,7 @@ function Write-ScanWarning
 
 # Shown before anything is read or written.
 
-function Show-ExaminerNotice
-{
+function Show-ExaminerNotice {
     $Notice = @'
 +------------------------------------------------+
 |                                                |
@@ -1039,14 +969,11 @@ PRESERVING THE MACHINE BEING EXAMINED
 '@
 
     Show-Message -Text "" -NoTime
-    foreach ($Line in ($Notice -split "\r?\n"))
-    {
-        if ($Line -match '^\+-|\|' -or $Line -match '^[A-Z][A-Z \-]+$')
-        {
+    foreach ($Line in ($Notice -split "\r?\n")) {
+        if ($Line -match '^\+-|\|' -or $Line -match '^[A-Z][A-Z \-]+$') {
             Show-Message -Text $Line -Color Yellow -NoTime
         }
-        else
-        {
+        else {
             Show-Message -Text $Line -Color Gray -NoTime
         }
     }
@@ -1056,37 +983,30 @@ Show-ExaminerNotice
 
 $NoticeCancelled = $false
 
-if ($AcceptNotice)
-{
+if ($AcceptNotice) {
     $NoticeStatus = "Displayed; confirmation skipped (-AcceptNotice)"
 }
-else
-{
-    try
-    {
+else {
+    try {
         $Answer = Read-Host (
             "[-] Type Y to confirm you have read this notice and " +
             "wish to continue"
         ) -ErrorAction Stop
 
-        if ($Answer -match '^\s*(y|yes)\s*$')
-        {
+        if ($Answer -match '^\s*(y|yes)\s*$') {
             $NoticeStatus = "Acknowledged by examiner"
         }
-        else
-        {
+        else {
             $NoticeCancelled = $true
         }
     }
-    catch
-    {
+    catch {
         # -NonInteractive (or no console): nobody can be asked
         $NoticeStatus = "Displayed; confirmation not possible (non-interactive session)"
     }
 }
 
-if ($NoticeCancelled)
-{
+if ($NoticeCancelled) {
     Show-Message `
         -Text "Cancelled by the examiner. Nothing was read or written." `
         -Color Yellow `
@@ -1130,8 +1050,7 @@ Show-Message `
 
 Show-Message -Text "" -NoTime
 
-if (-not [System.IO.Directory]::Exists($RootPath))
-{
+if (-not [System.IO.Directory]::Exists($RootPath)) {
     Write-DirNotFoundMessage `
         -DirType TARGET `
         -Folder $Folder
@@ -1139,15 +1058,13 @@ if (-not [System.IO.Directory]::Exists($RootPath))
 }
 
 # Strip a trailing separator unless the path is a drive/share root.
-if ($RootPath.Length -gt [System.IO.Path]::GetPathRoot($RootPath).Length)
-{
+if ($RootPath.Length -gt [System.IO.Path]::GetPathRoot($RootPath).Length) {
     $RootPath = $RootPath.TrimEnd($Sep)
 }
 
 $CsvDir = Resolve-FullPath -Path $CsvDir
 
-if ([string]::IsNullOrEmpty($CsvDir))
-{
+if ([string]::IsNullOrEmpty($CsvDir)) {
 
     Show-Message `
         -Text (
@@ -1157,8 +1074,7 @@ if ([string]::IsNullOrEmpty($CsvDir))
     exit 1
 }
 
-if (-not [System.IO.Directory]::Exists($CsvDir))
-{
+if (-not [System.IO.Directory]::Exists($CsvDir)) {
     <#
     Deliberately not created.
     Creating directories is an extra change to the file system
@@ -1170,7 +1086,7 @@ if (-not [System.IO.Directory]::Exists($CsvDir))
 }
 
 <#
-Volume serial number (opt-in: needs a CIM/WMI query).  It is looked up
+Volume serial number (opt-in : needs a CIM/WMI query).  It is looked up
 here, before the output path is built, because it becomes part of the
 output file name.
 #>
@@ -1181,10 +1097,8 @@ $VolumeSerial = $null
 $SerialNote   = $null
 
 
-if ($Device -match "^[A-Za-z]:$")
-{
-    try
-    {
+if ($Device -match "^[A-Za-z]:$") {
+    try {
         $Ld = Get-CimInstance `
             -ClassName Win32_LogicalDisk `
             -Filter "DeviceID='$Device'" `
@@ -1192,26 +1106,21 @@ if ($Device -match "^[A-Za-z]:$")
             -ErrorAction Stop
 
         # Keep only letters/digits so the value is always safe in a file name.
-        if ($Ld)
-        {
+        if ($Ld) {
             $VolumeSerial = ([string]$Ld.VolumeSerialNumber) `
                 -replace "[^0-9A-Za-z]", ""
         }
     }
-    catch
-    {
+    catch {
         $SerialNote = "Unavailable => $( $_.Exception.Message )"
     }
 }
-else
-{
+else {
     $SerialNote = "Unavailable (not a drive-letter volume)"
 }
 
-if (-not $VolumeSerial)
-{
-    if (-not $SerialNote)
-    {
+if (-not $VolumeSerial) {
+    if (-not $SerialNote) {
         $SerialNote = "Unavailable"
     }
     Show-Message `
@@ -1222,12 +1131,10 @@ if (-not $VolumeSerial)
     $VolumeSerial = "NOSERIAL"
 }
 
-$SerialPart = if ($VolumeSerial)
-{
+$SerialPart = if ($VolumeSerial) {
     "$( $VolumeSerial )_"
 }
-else
-{
+else {
     ""
 }
 
@@ -1245,8 +1152,7 @@ $RootPrefix = $RootPath.TrimEnd($Sep) + $Sep
 
 if ($OutFilePath.StartsWith(
     $RootPrefix,
-    [System.StringComparison]::OrdinalIgnoreCase))
-{
+    [System.StringComparison]::OrdinalIgnoreCase)) {
     Show-Message `
         -Text (
             "Output file would be written inside the folder " +
@@ -1287,12 +1193,10 @@ $Drive       = [System.IO.DriveInfo]::New($VolRoot)
 $DriveType   = $Drive.DriveType.ToString()
 $DriveFormat = $Drive.DriveFormat
 
-if ($DriveType -eq "Network")
-{
+if ($DriveType -eq "Network") {
     $DriveSerialNumber = "N/A"
 }
-else
-{
+else {
     $DriveSerialNumber = (
         Get-Partition `
         -DriveLetter $DriveLetter `
@@ -1330,11 +1234,11 @@ $Followed  = [System.Collections.Generic.List[string]]::New()
 $FollowedTargets = [System.Collections.Generic.HashSet[string]]::New(
     [System.StringComparer]::OrdinalIgnoreCase
 )
-$FileCount = [int]0
-$DirRows   = [int]0
-$DirCount  = [int]0
+[int]$FileCount = 0
+[int]$DirRows   = 0
+[int]$DirCount  = 0
 # Sum of the logical size of every recorded file
-$TotalBytes = [long]0
+[long]$TotalBytes = 0
 
 # Each stack item = (directory, "this directory and its files should be recorded")
 $Stack    = [System.Collections.Generic.Stack[System.Tuple[System.IO.DirectoryInfo, bool]]]::New()
@@ -1350,10 +1254,9 @@ $Stack.Push(
 
 $Stream = $null
 $Writer = $null
-try
-{
-    # CreateNew: refuses to overwrite an existing file.
-    # FileShare.Read: others may read it.
+try {
+    # CreateNew : refuses to overwrite an existing file.
+    # FileShare.Read : others may read it.
     $Stream = [System.IO.FileStream]::New(
         $OutFilePath,
         [System.IO.FileMode]::CreateNew,
@@ -1370,29 +1273,23 @@ try
 
     $Writer.WriteLine('"DirectoryName","Name","Type","Extension","SizeInBytes","SizeInKB","Mode","Attributes","CreationTimeUTC","LastAccessTimeUTC","LastWriteTimeUTC","ReparseTarget"')
 
-    while ($Stack.Count -gt 0)
-    {
+    while ($Stack.Count -gt 0) {
         $Item      = $Stack.Pop()
         $Dir       = $Item.Item1
         $Capturing = $Item.Item2
         $DirCount++
 
-        if ($ProgressTimer.ElapsedMilliseconds -ge $ProgressEveryMs)
-        {
+        if ($ProgressTimer.ElapsedMilliseconds -ge $ProgressEveryMs) {
             Write-ScanProgress -CurrentDir $Dir.FullName
         }
 
         # The directory's own row (before its contents)
-        if ($Capturing)
-        {
-            try
-            {
-                $ParentPath = if ($Dir.Parent)
-                {
+        if ($Capturing) {
+            try {
+                $ParentPath = if ($Dir.Parent) {
                     $Dir.Parent.FullName
                 }
-                else
-                {
+                else {
                     ""
                 }
                 Write-Row `
@@ -1402,8 +1299,7 @@ try
                     -Target (Get-ReparseTarget -Item $Dir)
                 $DirRows++
             }
-            catch
-            {
+            catch {
                 $Errors.Add(
                     "$( $Dir.FullName ) => $( $_.Exception.Message )"
                 )
@@ -1418,22 +1314,17 @@ try
         $Files   = [System.Collections.Generic.List[System.IO.FileInfo]]::New()
         $SubDirs = [System.Collections.Generic.List[System.IO.DirectoryInfo]]::New()
 
-        try
-        {
-            foreach ($Entry in $Dir.EnumerateFileSystemInfos())
-            {
-                if ($Entry -is [System.IO.DirectoryInfo])
-                {
+        try {
+            foreach ($Entry in $Dir.EnumerateFileSystemInfos()) {
+                if ($Entry -is [System.IO.DirectoryInfo]) {
                     $SubDirs.Add($Entry)
                 }
-                else
-                {
+                else {
                     $Files.Add($Entry)
                 }
             }
         }
-        catch
-        {
+        catch {
             $Errors.Add(
                 "$( $Dir.FullName ) => $( $_.Exception.Message )"
             )
@@ -1445,12 +1336,9 @@ try
         }
 
         # Files in this directory (only if this branch is being captured)
-        if ($Capturing -and $Files.Count -gt 0)
-        {
-            foreach ($File in ($Files | Sort-Object -Property Name))
-            {
-                try
-                {
+        if ($Capturing -and $Files.Count -gt 0) {
+            foreach ($File in ($Files | Sort-Object -Property Name)) {
+                try {
                     Write-Row `
                         -Type "File" `
                         -DirName $Dir.FullName `
@@ -1459,13 +1347,11 @@ try
                     $FileCount++
                     $TotalBytes +=$File.Length
 
-                    if ($ProgressTimer.ElapsedMilliseconds -ge $ProgressEveryMs)
-                    {
+                    if ($ProgressTimer.ElapsedMilliseconds -ge $ProgressEveryMs) {
                         Write-ScanProgress -CurrentDir $Dir.FullName
                     }
                 }
-                catch
-                {
+                catch {
                     $Errors.Add(
                         "$( $File.FullName ) => $( $_.Exception.Message )"
                     )
@@ -1481,14 +1367,12 @@ try
         # Queue subdirectories 
         # (pushed in reverse so they pop in alphabetical order)
 
-        foreach ($Sd in ($SubDirs | Sort-Object -Property Name -Descending))
-        {
+        foreach ($Sd in ($SubDirs | Sort-Object -Property Name -Descending)) {
             if ($UseExclude -and (
                 Test-DirMatch `
                     -Dir $Sd `
                     -Patterns $ExcludePatterns
-                ))
-            {
+                )) {
                 $Skipped.Add("EXCLUDED => $( $Sd.FullName )")
                 continue
             }
@@ -1501,8 +1385,7 @@ try
             )
 
             $IsLink = $false
-            if ($Sd.Attributes.HasFlag([System.IO.FileAttributes]::ReparsePoint))
-            {
+            if ($Sd.Attributes.HasFlag([System.IO.FileAttributes]::ReparsePoint)) {
                 $Target = Get-ReparseTarget -Item $Sd
                 <#
                 Only junctions and symbolic links are links.  Any other reparse
@@ -1512,50 +1395,41 @@ try
                 $IsLink = Test-DirIsLink -Item $Sd -Target $Target
             }
 
-            if ($IsLink)
-            {
+            if ($IsLink) {
                 $SkipReason = $null
 
-                if (-not $FollowReparsePoints)
-                {
+                if (-not $FollowReparsePoints) {
                     $SkipReason = "Not followed"
                 }
-                else
-                {
+                else {
                     $Real = Resolve-LinkTargetPath `
                         -LinkPath $Sd.FullName `
                         -Target $Target
 
-                    if (-not $Real)
-                    {
+                    if (-not $Real) {
                         $SkipReason = "Not followed => target could not be resolved"
                     }
                     elseif (($Sd.FullName + $Sep).StartsWith(
                             $Real + $Sep,
-                            [System.StringComparison]::OrdinalIgnoreCase))
-                    {
+                            [System.StringComparison]::OrdinalIgnoreCase)) {
                         $SkipReason = "Not followed => loop, target contains " +
                             "the link"
                     }
-                    elseif (-not $FollowedTargets.Add($Real))
-                    {
+                    elseif (-not $FollowedTargets.Add($Real)) {
                         $SkipReason = "Not followed => target already listed " +
                             "through another link"
                     }
                 }
 
-                if ($SkipReason)
-                {
+                if ($SkipReason) {
                     # Recorded as a row (with its target) if it is in capture scope.
                     $Skipped.Add(
                         "REPARSEPOINT ($SkipReason) => $( $Sd.FullName ) " +
                         "=> $Target"
                     )
 
-                    if ($ChildCapt)
-                    {
-                        try
-                        {
+                    if ($ChildCapt) {
+                        try {
                             Write-Row `
                                 -Type "Directory" `
                                 -DirName $Dir.FullName `
@@ -1563,8 +1437,7 @@ try
                                 -Target $Target
                             $DirRows++
                         }
-                        catch
-                        {
+                        catch {
                             $Errors.Add(
                                 "$( $Sd.FullName ) => $( $_.Exception.Message )"
                             )
@@ -1592,16 +1465,13 @@ try
         }
     }
 }
-finally
-{
+finally {
     Clear-ScanProgress
-    if ($Writer)
-    {
+    if ($Writer) {
         # Also closes the underlying stream
         $Writer.Dispose()
     }
-    elseif ($Stream)
-    {
+    elseif ($Stream) {
         $Stream.Dispose()
     }
 }
@@ -1616,48 +1486,39 @@ finally
 Show-Message -Text "Directory walk finished." -Color Gray
 Show-Message -Text "Hashing the CSV and writing the manifest..." -Color Gray
 
-$CsvHash = try
-{
+$CsvHash = try {
     Get-FileSha256 -Path $OutFilePath
 }
-catch
-{
+catch {
     "Unavailable => $( $_.Exception.Message )"
 }
 
-$CsvSize = try
-{
+$CsvSize = try {
     [System.IO.FileInfo]::New($OutFilePath).Length
 }
-catch
-{
+catch {
     "Unavailable"
 }
 
 $ScriptHash = "N/A (program not run from a script file)"
 
-if ($PSCommandPath)
-{
-    $ScriptHash = try
-    {
+if ($PSCommandPath) {
+    $ScriptHash = try {
         Get-FileSha256 -Path $PSCommandPath
     }
-    catch
-    {
+    catch {
         "Unavailable => $( $_.Exception.Message )"
     }
 }
 
-$Elevated = try
-{
+$Elevated = try {
     (
         [System.Security.Principal.WindowsPrincipal]`
         [System.Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
         [System.Security.Principal.WindowsBuiltInRole]::Administrator
     )
 }
-catch
-{
+catch {
     "Unknown"
 }
 
@@ -1670,12 +1531,10 @@ $Offset = [System.TimeZoneInfo]::Local.GetUtcOffset([DateTime]::UtcNow)
 
 $OffsetText = [string]::Format(
     "UTC{0}{1}",
-    $(if ($Offset -lt [TimeSpan]::Zero)
-    {
+    $(if ($Offset -lt [TimeSpan]::Zero) {
         "-"
     }
-    else
-    {
+    else {
         "+"
     }),
     $Offset.Duration().ToString("hh\:mm")
@@ -1979,8 +1838,8 @@ $Manifest.Add(
             "{0,-21}: {1}",
             "Csv File Name",
             [System.IO.Path]::GetFileName($OutFilePath)
-            )
         )
+    )
 )
 $Manifest.Add(
     (
@@ -2050,12 +1909,10 @@ $Manifest.Add("")
 
 $Manifest.Add("===== ERRORS ($( $Errors.Count )) =====")
 
-if ($Errors.Count -gt 0)
-{
+if ($Errors.Count -gt 0) {
     $Manifest.AddRange($Errors)
 }
-else
-{
+else {
     $Manifest.Add("(none)")
 }
 
@@ -2064,12 +1921,10 @@ $Manifest.Add("")
 
 $Manifest.Add("===== FOLLOWED REPARSE POINTS ($( $Followed.Count )) =====")
 
-if ($Followed.Count -gt 0)
-{
+if ($Followed.Count -gt 0) {
     $Manifest.AddRange($Followed)
 }
-else
-{
+else {
     $Manifest.Add("(none)")
 }
 
@@ -2078,12 +1933,10 @@ $Manifest.Add("")
 
 $Manifest.Add("===== SKIPPED DIRECTORIES ($( $Skipped.Count )) =====")
 
-if ($Skipped.Count -gt 0)
-{
+if ($Skipped.Count -gt 0) {
     $Manifest.AddRange($Skipped)
 }
-else
-{
+else {
     $Manifest.Add("(none)")
 }
 
@@ -2096,8 +1949,7 @@ $MStream = $null
 $MWriter = $null
 
 # Create the manifest file and stream the data to the file.
-try
-{
+try {
     $MStream = [System.IO.FileStream]::New(
         $ManifestPath,
         [System.IO.FileMode]::CreateNew,
@@ -2114,31 +1966,25 @@ try
     }
     Show-Message -Text "Writing manifest file complete" -Color Gray
 }
-catch
-{
+catch {
     Write-Warning "Could not write the manifest file => $( $_.Exception.Message )"
     $ManifestPath = $null
 }
-finally
-{
-    if ($MWriter)
-    {
+finally {
+    if ($MWriter) {
         $MWriter.Dispose()
     }
-    elseif ($MStream)
-    {
+    elseif ($MStream) {
         $MStream.Dispose()
     }
 }
 
-try
-{
+try {
     Show-Message -Text "Hashing manifest file..." -Color Gray
     $ManifestHash = Get-FileSha256 -Path $ManifestPath
     Show-Message -Text "Hashing manifest file complete" -Color Gray
 }
-catch
-{
+catch {
     "Unable to hash the manifest file => $( $_.Exception.Message )"
 }
 
@@ -2199,8 +2045,7 @@ Show-Message `
     -Indent $LargeIndent
 
 
-if ($ManifestPath)
-{
+if ($ManifestPath) {
     Show-Message -Text "Manifest File Name:" -Color Gray
     Show-Message `
         -Text "$( [System.IO.Path]::GetFileName($ManifestPath) )" `
@@ -2218,8 +2063,7 @@ if ($ManifestPath)
 
 Show-Message -Text ("+" + "-" * 48 + "+") -Color Green -NoTime -LinesAbove 1
 
-if ($Errors.Count -gt 0)
-{
+if ($Errors.Count -gt 0) {
     Show-Message `
         -Text (
             "$( $Errors.Count ) error$( if ($Errors.Count -eq 1) " +
@@ -2229,7 +2073,4 @@ if ($Errors.Count -gt 0)
         -LinesAbove 1
 }
 
-if ($Stopwatch.IsRunning)
-{
-    $Stopwatch.Stop()
-}
+if ($Stopwatch.IsRunning) { $Stopwatch.Stop() }
